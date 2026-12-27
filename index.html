@@ -20,35 +20,17 @@
 
 :root{
 
---bg:#090a0e;
+--bg:#090a0e;--panel:#111319;--panel2:#1a1d26;
 
---panel:#111319;
+--text:#f5f6fa;--muted:#9299a9;--border:rgba(255,255,255,.09);
 
---panel2:#1a1d26;
-
---text:#f5f6fa;
-
---muted:#9299a9;
-
---border:rgba(255,255,255,.09);
-
---accent:#947aff;
-
---blue:#65aaff;
-
---cyan:#65e3e5;
+--accent:#947aff;--blue:#65aaff;--cyan:#65e3e5;
 
 }
 
 *{box-sizing:border-box}
 
-body{
-
-margin:0;background:var(--bg);color:var(--text);
-
-font-family:'DM Sans',sans-serif;height:100dvh;overflow:hidden;
-
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;height:100dvh;overflow:hidden}
 
 button,textarea{font:inherit}
 
@@ -56,75 +38,27 @@ button{cursor:pointer}
 
 .app{height:100dvh;display:flex;overflow:hidden}
 
-.sidebar{
-
-width:270px;background:#101116;border-right:1px solid var(--border);
-
-display:flex;flex-direction:column;padding:18px 13px;
-
-flex-shrink:0;transition:transform .25s;
-
-}
+.sidebar{width:270px;background:#101116;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:18px 13px;flex-shrink:0;transition:transform .25s}
 
 .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px}
 
 .brand-name{font:700 21px 'Space Grotesk';letter-spacing:-.8px}
 
-.brand-name span{
+.brand-name span{background:linear-gradient(90deg,#fff,#aaa,#eee);background-clip:text;-webkit-background-clip:text;color:transparent}
 
-background:linear-gradient(90deg,#fff,#aaa,#eee);
+.zyther-star{width:39px;height:39px;display:block;flex-shrink:0;overflow:visible;filter:drop-shadow(0 0 5px #fff5)}
 
-background-clip:text;-webkit-background-clip:text;color:transparent;
+.zyther-star path{fill:none;stroke:url(#starGradient);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 
-}
-
-.zyther-star{
-
-width:39px;height:39px;display:block;flex-shrink:0;
-
-overflow:visible;filter:drop-shadow(0 0 5px #fff5);
-
-}
-
-.zyther-star path{
-
-fill:none;stroke:url(#starGradient);stroke-width:2.8;
-
-stroke-linecap:round;stroke-linejoin:round;
-
-}
-
-.new-chat{
-
-border:1px solid var(--border);background:var(--panel2);color:white;
-
-border-radius:12px;padding:12px;display:flex;align-items:center;
-
-justify-content:center;gap:9px;width:100%;font-weight:600;
-
-}
+.new-chat{border:1px solid var(--border);background:var(--panel2);color:white;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;font-weight:600}
 
 .new-chat:hover{background:#272a36;border-color:#9581ff}
 
-.side-label{
-
-color:#777e8e;font-size:11px;font-weight:700;letter-spacing:1.2px;
-
-padding:25px 9px 10px;text-transform:uppercase;
-
-}
+.side-label{color:#777e8e;font-size:11px;font-weight:700;letter-spacing:1.2px;padding:25px 9px 10px;text-transform:uppercase}
 
 .chat-list{overflow-y:auto;flex:1}
 
-.chat-item{
-
-padding:11px 10px;border-radius:10px;display:flex;align-items:center;
-
-justify-content:space-between;gap:5px;color:#c4c7d1;
-
-font-size:13px;margin-bottom:3px;cursor:pointer;
-
-}
+.chat-item{padding:11px 10px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:5px;color:#c4c7d1;font-size:13px;margin-bottom:3px;cursor:pointer}
 
 .chat-item:hover,.chat-item.active{background:#252832;color:white}
 
@@ -134,31 +68,13 @@ font-size:13px;margin-bottom:3px;cursor:pointer;
 
 .chat-item:hover .chat-actions{opacity:1}
 
-.mini-btn{
-
-border:0;background:transparent;color:#a8adba;padding:4px;
-
-border-radius:5px;font-size:13px;
-
-}
+.mini-btn{border:0;background:transparent;color:#a8adba;padding:4px;border-radius:5px;font-size:13px}
 
 .mini-btn:hover{background:#393d49;color:white}
 
-.profile{
+.profile{padding:14px 8px 3px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;margin-top:12px}
 
-padding:14px 8px 3px;border-top:1px solid var(--border);
-
-display:flex;align-items:center;gap:10px;margin-top:12px;
-
-}
-
-.avatar{
-
-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-
-background:#242631;font-weight:800;color:white;
-
-}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#242631;font-weight:800;color:white}
 
 .profile-info{font-size:12px;flex:1}
 
@@ -166,149 +82,55 @@ background:#242631;font-weight:800;color:white;
 
 .main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 
-.topbar{
-
-height:65px;display:flex;align-items:center;justify-content:space-between;
-
-padding:0 25px;border-bottom:1px solid var(--border);
-
-background:#090a0eee;z-index:2;
-
-}
+.topbar{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid var(--border);background:#090a0eee;z-index:2}
 
 .top-left{display:flex;align-items:center;gap:12px}
 
 .top-title{font:600 16px 'Space Grotesk'}
 
-.model-pill{
-
-font-size:11px;padding:5px 9px;border:1px solid var(--border);
-
-border-radius:20px;color:#b9bdca;
-
-}
+.model-pill{font-size:11px;padding:5px 9px;border:1px solid var(--border);border-radius:20px;color:#b9bdca}
 
 .top-right{display:flex;gap:8px;align-items:center}
 
-.icon-btn{
-
-width:36px;height:36px;border-radius:10px;
-
-background:transparent;border:1px solid var(--border);
-
-color:#c3c6d0;font-size:16px;
-
-}
+.icon-btn{width:36px;height:36px;border-radius:10px;background:transparent;border:1px solid var(--border);color:#c3c6d0;font-size:16px}
 
 .icon-btn:hover{background:var(--panel2)}
 
 .mobile-only{display:none}
 
-.content{
+.content{flex:1;overflow-y:auto;scroll-behavior:smooth;display:flex;flex-direction:column}
 
-flex:1;overflow-y:auto;scroll-behavior:smooth;
+.welcome{margin:auto;width:min(750px,100%);padding:35px 25px 50px;text-align:center}
 
-display:flex;flex-direction:column;
+.orb{width:92px;height:92px;margin:0 auto 28px;display:grid;place-items:center;position:relative}
 
-}
+.orb .zyther-star{width:78px;height:78px;filter:drop-shadow(0 0 10px #fff4)}
 
-.welcome{
-
-margin:auto;width:min(750px,100%);padding:35px 25px 50px;text-align:center;
-
-}
-
-.orb{
-
-width:92px;height:92px;margin:0 auto 28px;
-
-display:grid;place-items:center;position:relative;
-
-}
-
-.orb .zyther-star{
-
-width:78px;height:78px;filter:drop-shadow(0 0 10px #fff4);
-
-}
-
-.intro-star{
-
-opacity:0;
-
-transform:translateY(-180px) rotate(-180deg) scale(.55);
-
-animation:starDrop 1.35s cubic-bezier(.16,.85,.3,1.15) 2s forwards;
-
-}
+.intro-star{opacity:0;transform:translateY(-180px) rotate(-180deg) scale(.55);animation:starDrop 1.35s cubic-bezier(.16,.85,.3,1.15) 2s forwards}
 
 @keyframes starDrop{
 
-0%{
+0%{opacity:0;transform:translateY(-180px) rotate(-180deg) scale(.55);filter:drop-shadow(0 0 0 transparent)}
 
-opacity:0;transform:translateY(-180px) rotate(-180deg) scale(.55);
-
-filter:drop-shadow(0 0 0 transparent);
-
-}
-
-65%{
-
-opacity:1;transform:translateY(12px) rotate(340deg) scale(1.08);
-
-filter:drop-shadow(0 0 18px white);
-
-}
+65%{opacity:1;transform:translateY(12px) rotate(340deg) scale(1.08);filter:drop-shadow(0 0 18px white)}
 
 82%{transform:translateY(-5px) rotate(360deg) scale(.97)}
 
-100%{
-
-opacity:1;transform:translateY(0) rotate(360deg) scale(1);
-
-filter:drop-shadow(0 0 11px #fff5);
+100%{opacity:1;transform:translateY(0) rotate(360deg) scale(1);filter:drop-shadow(0 0 11px #fff5)}
 
 }
 
-}
+.welcome h1{font:700 clamp(30px,5vw,44px) 'Space Grotesk';margin:0 0 12px;letter-spacing:-1.8px}
 
-.welcome h1{
-
-font:700 clamp(30px,5vw,44px) 'Space Grotesk';
-
-margin:0 0 12px;letter-spacing:-1.8px;
-
-}
-
-.gradient-text{
-
-background:linear-gradient(90deg,#fff,#b5b5c4,#fff);
-
-background-clip:text;-webkit-background-clip:text;color:transparent;
-
-}
+.gradient-text{background:linear-gradient(90deg,#fff,#b5b5c4,#fff);background-clip:text;-webkit-background-clip:text;color:transparent}
 
 .welcome p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 auto 34px}
 
-.suggestions{
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:11px;text-align:left}
 
-display:grid;grid-template-columns:1fr 1fr;gap:11px;text-align:left;
+.suggestion{background:#13151d;border:1px solid var(--border);border-radius:15px;padding:16px;color:#e3e4eb;transition:.2s;text-align:left}
 
-}
-
-.suggestion{
-
-background:#13151d;border:1px solid var(--border);
-
-border-radius:15px;padding:16px;color:#e3e4eb;transition:.2s;text-align:left;
-
-}
-
-.suggestion:hover{
-
-background:#20232d;border-color:#aaa;transform:translateY(-2px);
-
-}
+.suggestion:hover{background:#20232d;border-color:#aaa;transform:translateY(-2px)}
 
 .suggestion strong{display:block;font-size:13px;margin-bottom:6px}
 
@@ -322,21 +144,9 @@ background:#20232d;border-color:#aaa;transform:translateY(-2px);
 
 .message.user{justify-content:flex-end}
 
-.message-avatar{
-
-flex-shrink:0;width:31px;height:31px;border-radius:50%;
-
-background:#292b35;display:grid;place-items:center;font-weight:800;font-size:13px;
-
-}
-
 .message-body{max-width:85%;min-width:0}
 
-.message.user .message-body{
-
-background:#242632;padding:13px 16px;border-radius:17px 17px 5px 17px;
-
-}
+.message.user .message-body{background:#242632;padding:13px 16px;border-radius:17px 17px 5px 17px}
 
 .message.ai .message-body{padding:4px 0;line-height:1.8}
 
@@ -344,27 +154,49 @@ background:#242632;padding:13px 16px;border-radius:17px 17px 5px 17px;
 
 .message.ai .message-text{color:#e3e5ed}
 
-.message-tools{display:flex;gap:5px;margin-top:9px}
+/* ZYTHER AI RESPONSE LOGO */
 
-.tool-btn{
+.message-avatar{
 
-border:0;background:transparent;color:#858b9c;
+flex-shrink:0;width:31px;height:31px;
 
-font-size:12px;padding:5px 7px;border-radius:6px;
+display:grid;place-items:center;
+
+background:transparent;border-radius:50%;
 
 }
+
+.message-avatar svg{width:29px;height:29px;overflow:visible;filter:drop-shadow(0 0 4px #fff3)}
+
+.message-avatar svg path{fill:none;stroke:#eee;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+.message-avatar.thinking svg{
+
+animation:zytherThinking 1.7s linear infinite;
+
+filter:drop-shadow(0 0 5px #fff8) drop-shadow(0 0 9px #aaa);
+
+}
+
+@keyframes zytherThinking{
+
+0%{transform:rotate(0deg) scale(1)}
+
+50%{transform:rotate(180deg) scale(1.12)}
+
+100%{transform:rotate(360deg) scale(1)}
+
+}
+
+.message-tools{display:flex;gap:5px;margin-top:9px}
+
+.tool-btn{border:0;background:transparent;color:#858b9c;font-size:12px;padding:5px 7px;border-radius:6px}
 
 .tool-btn:hover{background:#272a35;color:white}
 
 .typing{display:flex;gap:5px;padding:12px 4px}
 
-.typing i{
-
-width:7px;height:7px;border-radius:50%;background:#aaa;
-
-animation:bounce 1s infinite;
-
-}
+.typing i{width:7px;height:7px;border-radius:50%;background:#aaa;animation:bounce 1s infinite}
 
 .typing i:nth-child(2){animation-delay:.15s}
 
@@ -372,37 +204,15 @@ animation:bounce 1s infinite;
 
 @keyframes bounce{50%{opacity:.35;transform:translateY(-5px)}}
 
-.composer-area{
-
-padding:12px 22px 20px;
-
-background:linear-gradient(transparent,#090a0e 18%);
-
-}
+.composer-area{padding:12px 22px 20px;background:linear-gradient(transparent,#090a0e 18%)}
 
 .composer-wrap{width:min(800px,100%);margin:auto}
 
-.composer{
-
-border:1px solid #414451;background:#151720;
-
-border-radius:20px;padding:13px 14px 10px;
-
-box-shadow:0 12px 45px #0005;transition:border-color .2s;
-
-}
+.composer{border:1px solid #414451;background:#151720;border-radius:20px;padding:13px 14px 10px;box-shadow:0 12px 45px #0005;transition:border-color .2s}
 
 .composer:focus-within{border-color:#aaa}
 
-#prompt{
-
-width:100%;resize:none;max-height:180px;min-height:35px;
-
-border:0;outline:0;background:transparent;color:white;
-
-font-size:14px;line-height:1.6;padding:4px 3px;
-
-}
+#prompt{width:100%;resize:none;max-height:180px;min-height:35px;border:0;outline:0;background:transparent;color:white;font-size:14px;line-height:1.6;padding:4px 3px}
 
 #prompt::placeholder{color:#7e8493}
 
@@ -410,15 +220,7 @@ font-size:14px;line-height:1.6;padding:4px 3px;
 
 .composer-hint{font-size:10px;color:#727888;padding-left:4px}
 
-.send-btn{
-
-width:36px;height:36px;border-radius:12px;border:0;color:white;
-
-background:linear-gradient(135deg,#aaa,#555);
-
-font-size:17px;font-weight:bold;transition:.2s;
-
-}
+.send-btn{width:36px;height:36px;border-radius:12px;border:0;color:white;background:linear-gradient(135deg,#aaa,#555);font-size:17px;font-weight:bold;transition:.2s}
 
 .send-btn:hover{transform:scale(1.06);box-shadow:0 0 18px #fff4}
 
@@ -432,13 +234,7 @@ font-size:17px;font-weight:bold;transition:.2s;
 
 @media(max-width:700px){
 
-.sidebar{
-
-position:fixed;inset:0 auto 0 0;z-index:6;
-
-transform:translateX(-105%);width:285px;
-
-}
+.sidebar{position:fixed;inset:0 auto 0 0;z-index:6;transform:translateX(-105%);width:285px}
 
 .sidebar.open{transform:translateX(0)}
 
@@ -466,6 +262,8 @@ transform:translateX(-105%);width:285px;
 
 .intro-star{animation:none;opacity:1;transform:none}
 
+.message-avatar.thinking svg{animation:none}
+
 }
 
 </style>
@@ -482,19 +280,7 @@ transform:translateX(-105%);width:285px;
 
 <svg class="zyther-star intro-star" viewBox="0 0 100 100" aria-label="ZYTHER logo">
 
-<defs>
-
-<linearGradient id="starGradient" x1="0" y1="0" x2="1" y2="1">
-
-<stop offset="0%" stop-color="#fff"/>
-
-<stop offset="55%" stop-color="#ddd"/>
-
-<stop offset="100%" stop-color="#777"/>
-
-</linearGradient>
-
-</defs>
+<defs><linearGradient id="starGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="#ddd"/><stop offset="100%" stop-color="#777"/></linearGradient></defs>
 
 <path d="M50 5 C54 35 65 46 95 50 C65 54 54 65 50 95 C46 65 35 54 5 50 C35 46 46 35 50 5Z"/>
 
@@ -556,19 +342,7 @@ transform:translateX(-105%);width:285px;
 
 <svg class="zyther-star intro-star" viewBox="0 0 100 100" aria-label="ZYTHER">
 
-<defs>
-
-<linearGradient id="starGradient" x1="0" y1="0" x2="1" y2="1">
-
-<stop offset="0%" stop-color="#fff"/>
-
-<stop offset="55%" stop-color="#ddd"/>
-
-<stop offset="100%" stop-color="#777"/>
-
-</linearGradient>
-
-</defs>
+<defs><linearGradient id="starGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="#ddd"/><stop offset="100%" stop-color="#777"/></linearGradient></defs>
 
 <path d="M50 5 C54 35 65 46 95 50 C65 54 54 65 50 95 C46 65 35 54 5 50 C35 46 46 35 50 5Z"/>
 
@@ -576,45 +350,19 @@ transform:translateX(-105%);width:285px;
 
 </div>
 
-<!-- RESTORED ORIGINAL HOMEPAGE HEADLINE -->
-
 <h1>What can I help you <span class="gradient-text">explore?</span></h1>
 
 <p>Your ideas, questions and curiosity all start here.<br>Let's make something amazing.</p>
 
 <div class="suggestions">
 
-<button class="suggestion" data-prompt="Help me brainstorm a creative project">
+<button class="suggestion" data-prompt="Help me brainstorm a creative project"><strong>✧ Brainstorm ideas</strong><span>Come up with something original and creative.</span></button>
 
-<strong>✧ Brainstorm ideas</strong>
+<button class="suggestion" data-prompt="Teach me something interesting about space"><strong>◎ Learn something</strong><span>Explore a topic in a simple way.</span></button>
 
-<span>Come up with something original and creative.</span>
+<button class="suggestion" data-prompt="Help me build a website from scratch"><strong>⌘ Build a website</strong><span>Plan and create a cool coding project.</span></button>
 
-</button>
-
-<button class="suggestion" data-prompt="Teach me something interesting about space">
-
-<strong>◎ Learn something</strong>
-
-<span>Explore a topic in a simple way.</span>
-
-</button>
-
-<button class="suggestion" data-prompt="Help me build a website from scratch">
-
-<strong>⌘ Build a website</strong>
-
-<span>Plan and create a cool coding project.</span>
-
-</button>
-
-<button class="suggestion" data-prompt="Give me an interesting question to think about">
-
-<strong>✦ Get inspired</strong>
-
-<span>Find a new idea worth exploring.</span>
-
-</button>
+<button class="suggestion" data-prompt="Give me an interesting question to think about"><strong>✦ Get inspired</strong><span>Find a new idea worth exploring.</span></button>
 
 </div>
 
@@ -658,19 +406,9 @@ const $=id=>document.getElementById(id);
 
 const STORAGE="nova_ai_chats_v1";
 
-let chats=[];
+let chats=[],activeId=null,busy=false,dark=true;
 
-let activeId=null;
-
-let busy=false;
-
-let dark=true;
-
-// INTRO SOUND
-
-let audioContext=null;
-
-let audioUnlocked=false;
+let audioContext=null,audioUnlocked=false;
 
 function unlockAudio(){
 
@@ -682,11 +420,7 @@ const AC=window.AudioContext||window.webkitAudioContext;
 
 if(!AC)return;
 
-audioContext=new AC();
-
-audioContext.resume();
-
-audioUnlocked=true;
+audioContext=new AC();audioContext.resume();audioUnlocked=true;
 
 }catch(e){}
 
@@ -698,17 +432,11 @@ if(!audioUnlocked||!audioContext)return;
 
 try{
 
-const ctx=audioContext;
+const ctx=audioContext,now=ctx.currentTime;
 
-const now=ctx.currentTime;
+const osc=ctx.createOscillator(),gain=ctx.createGain();
 
-const osc=ctx.createOscillator();
-
-const gain=ctx.createGain();
-
-osc.type="sine";
-
-osc.frequency.setValueAtTime(880,now);
+osc.type="sine";osc.frequency.setValueAtTime(880,now);
 
 osc.frequency.exponentialRampToValueAtTime(440,now+.28);
 
@@ -718,35 +446,21 @@ gain.gain.exponentialRampToValueAtTime(.055,now+.035);
 
 gain.gain.exponentialRampToValueAtTime(.0001,now+.4);
 
-osc.connect(gain);
+osc.connect(gain);gain.connect(ctx.destination);
 
-gain.connect(ctx.destination);
-
-osc.start(now);
-
-osc.stop(now+.42);
+osc.start(now);osc.stop(now+.42);
 
 }catch(e){}
 
 }
 
-window.addEventListener("DOMContentLoaded",()=>{
+window.addEventListener("DOMContentLoaded",()=>setTimeout(playIntroSound,2000));
 
-setTimeout(playIntroSound,2000);
-
-});
-
-["pointerdown","keydown","touchstart"].forEach(event=>{
-
-window.addEventListener(event,unlockAudio,{once:true,passive:true});
-
-});
+["pointerdown","keydown","touchstart"].forEach(event=>window.addEventListener(event,unlockAudio,{once:true,passive:true}));
 
 function load(){
 
-try{chats=JSON.parse(localStorage.getItem(STORAGE)||"[]")}
-
-catch{chats=[]}
+try{chats=JSON.parse(localStorage.getItem(STORAGE)||"[]")}catch{chats=[]}
 
 if(!Array.isArray(chats))chats=[];
 
@@ -772,13 +486,9 @@ if(busy)return;
 
 const c={id:crypto.randomUUID(),title:"New conversation",messages:[],updated:Date.now()};
 
-chats.unshift(c);
+chats.unshift(c);activeId=c.id;
 
-activeId=c.id;
-
-save();renderList();renderChat();closeMenu();
-
-$("prompt").focus();
+save();renderList();renderChat();closeMenu();$("prompt").focus();
 
 }
 
@@ -792,49 +502,21 @@ const el=document.createElement("div");
 
 el.className="chat-item"+(c.id===activeId?" active":"");
 
-const name=document.createElement("span");
+const name=document.createElement("span");name.className="chat-title";name.textContent=c.title;
 
-name.className="chat-title";
+const actions=document.createElement("span");actions.className="chat-actions";
 
-name.textContent=c.title;
-
-const actions=document.createElement("span");
-
-actions.className="chat-actions";
-
-const rename=document.createElement("button");
-
-rename.className="mini-btn";
-
-rename.textContent="✎";
-
-rename.title="Rename";
+const rename=document.createElement("button");rename.className="mini-btn";rename.textContent="✎";rename.title="Rename";
 
 rename.onclick=e=>{e.stopPropagation();renameChat(c.id)};
 
-const del=document.createElement("button");
-
-del.className="mini-btn";
-
-del.textContent="×";
-
-del.title="Delete";
+const del=document.createElement("button");del.className="mini-btn";del.textContent="×";del.title="Delete";
 
 del.onclick=e=>{e.stopPropagation();deleteChat(c.id)};
 
-actions.append(rename,del);
+actions.append(rename,del);el.append(name,actions);
 
-el.append(name,actions);
-
-el.onclick=()=>{
-
-if(busy)return;
-
-activeId=c.id;
-
-renderList();renderChat();closeMenu();
-
-};
+el.onclick=()=>{if(busy)return;activeId=c.id;renderList();renderChat();closeMenu()};
 
 $("chatList").append(el);
 
@@ -844,19 +526,11 @@ $("chatList").append(el);
 
 function renameChat(id){
 
-const c=chats.find(x=>x.id===id);
-
-if(!c)return;
+const c=chats.find(x=>x.id===id);if(!c)return;
 
 const title=prompt("Rename conversation:",c.title);
 
-if(title&&title.trim()){
-
-c.title=title.trim().slice(0,70);
-
-save();renderList();
-
-}
+if(title&&title.trim()){c.title=title.trim().slice(0,70);save();renderList()}
 
 }
 
@@ -890,77 +564,63 @@ scrollBottom();
 
 }
 
+function createLogoAvatar(isThinking=false){
+
+const av=document.createElement("div");
+
+av.className="message-avatar"+(isThinking?" thinking":"");
+
+const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+
+svg.setAttribute("viewBox","0 0 100 100");
+
+svg.setAttribute("aria-label","ZYTHER AI");
+
+const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+
+path.setAttribute("d","M50 5 C54 35 65 46 95 50 C65 54 54 65 50 95 C46 65 35 54 5 50 C35 46 46 35 50 5Z");
+
+svg.append(path);av.append(svg);
+
+return av;
+
+}
+
 function addMessage(role,content,scroll=true){
 
 const row=document.createElement("div");
 
 row.className="message "+(role==="user"?"user":"ai");
 
-if(role!=="user"){
+if(role!=="user")row.append(createLogoAvatar(false));
 
-const av=document.createElement("div");
+const body=document.createElement("div");body.className="message-body";
 
-av.className="message-avatar";
-
-av.textContent="Z";
-
-row.append(av);
-
-}
-
-const body=document.createElement("div");
-
-body.className="message-body";
-
-const txt=document.createElement("div");
-
-txt.className="message-text";
-
-txt.textContent=content;
+const txt=document.createElement("div");txt.className="message-text";txt.textContent=content;
 
 body.append(txt);
 
 if(role==="assistant"){
 
-const tools=document.createElement("div");
+const tools=document.createElement("div");tools.className="message-tools";
 
-tools.className="message-tools";
-
-const copy=document.createElement("button");
-
-copy.className="tool-btn";
-
-copy.textContent="Copy";
+const copy=document.createElement("button");copy.className="tool-btn";copy.textContent="Copy";
 
 copy.onclick=async()=>{
 
-try{
+try{await navigator.clipboard.writeText(content);copy.textContent="Copied"}
 
-await navigator.clipboard.writeText(content);
-
-copy.textContent="Copied";
-
-}catch{
-
-copy.textContent="Copy unavailable";
-
-}
+catch{copy.textContent="Copy unavailable"}
 
 };
 
-tools.append(copy);
-
-body.append(tools);
+tools.append(copy);body.append(tools);
 
 }
 
-row.append(body);
+row.append(body);$("messages").append(row);
 
-$("messages").append(row);
-
-$("welcome").classList.add("hidden");
-
-$("messages").classList.remove("hidden");
+$("welcome").classList.add("hidden");$("messages").classList.remove("hidden");
 
 if(scroll)scrollBottom();
 
@@ -968,47 +628,23 @@ if(scroll)scrollBottom();
 
 function showTyping(){
 
-const row=document.createElement("div");
+const row=document.createElement("div");row.className="message ai";row.id="typing";
 
-row.className="message ai";
+row.append(createLogoAvatar(true));
 
-row.id="typing";
-
-const av=document.createElement("div");
-
-av.className="message-avatar";
-
-av.textContent="Z";
-
-const dots=document.createElement("div");
-
-dots.className="typing";
+const dots=document.createElement("div");dots.className="typing";
 
 dots.innerHTML="<i></i><i></i><i></i>";
 
-row.append(av,dots);
-
-$("messages").append(row);
-
-scrollBottom();
+row.append(dots);$("messages").append(row);scrollBottom();
 
 }
 
-function scrollBottom(){
-
-$("content").scrollTop=$("content").scrollHeight;
-
-}
+function scrollBottom(){$("content").scrollTop=$("content").scrollHeight}
 
 function setBusy(v){
 
-busy=v;
-
-$("sendBtn").disabled=v;
-
-$("sendBtn").textContent=v?"…":"↑";
-
-$("prompt").disabled=v;
+busy=v;$("sendBtn").disabled=v;$("sendBtn").textContent=v?"…":"↑";$("prompt").disabled=v;
 
 }
 
@@ -1016,55 +652,29 @@ async function send(){
 
 if(busy)return;
 
-const text=$("prompt").value.trim();
-
-if(!text)return;
+const text=$("prompt").value.trim();if(!text)return;
 
 if(!activeId)newChat();
 
-const c=current();
-
-if(!c)return;
+const c=current();if(!c)return;
 
 c.messages.push({role:"user",content:text});
 
-if(c.messages.filter(m=>m.role==="user").length===1)
+if(c.messages.filter(m=>m.role==="user").length===1)c.title=text.slice(0,42)+(text.length>42?"…":"");
 
-c.title=text.slice(0,42)+(text.length>42?"…":"");
+c.updated=Date.now();save();renderList();
 
-c.updated=Date.now();
+$("prompt").value="";resizeInput();addMessage("user",text);
 
-save();
-
-renderList();
-
-$("prompt").value="";
-
-resizeInput();
-
-addMessage("user",text);
-
-setBusy(true);
-
-showTyping();
+setBusy(true);showTyping();
 
 try{
 
 const response=await fetch("/api/chat",{
 
-method:"POST",
+method:"POST",headers:{"Content-Type":"application/json"},
 
-headers:{"Content-Type":"application/json"},
-
-body:JSON.stringify({
-
-messages:c.messages.slice(-30).map(m=>({
-
-role:m.role,content:m.content
-
-}))
-
-})
+body:JSON.stringify({messages:c.messages.slice(-30).map(m=>({role:m.role,content:m.content}))})
 
 });
 
@@ -1076,35 +686,21 @@ if(!data.reply)throw new Error("The AI returned an empty response.");
 
 $("typing")?.remove();
 
-c.messages.push({role:"assistant",content:data.reply});
+c.messages.push({role:"assistant",content:data.reply});c.updated=Date.now();
 
-c.updated=Date.now();
-
-save();
-
-addMessage("assistant",data.reply);
-
-renderList();
+save();addMessage("assistant",data.reply);renderList();
 
 }catch(err){
 
 $("typing")?.remove();
 
-const error="Sorry, something went wrong: "+err.message+
+const error="Sorry, something went wrong: "+err.message+"\n\nCheck your API key and server deployment, then try again.";
 
-"\n\nCheck your API key and server deployment, then try again.";
-
-c.messages.push({role:"assistant",content:error});
-
-save();
-
-addMessage("assistant",error);
+c.messages.push({role:"assistant",content:error});save();addMessage("assistant",error);
 
 }finally{
 
-setBusy(false);
-
-$("prompt").focus();
+setBusy(false);$("prompt").focus();
 
 }
 
@@ -1112,19 +708,13 @@ $("prompt").focus();
 
 function resizeInput(){
 
-const p=$("prompt");
-
-p.style.height="auto";
-
-p.style.height=Math.min(p.scrollHeight,180)+"px";
+const p=$("prompt");p.style.height="auto";p.style.height=Math.min(p.scrollHeight,180)+"px";
 
 }
 
 function closeMenu(){
 
-$("sidebar").classList.remove("open");
-
-$("overlay").classList.remove("show");
+$("sidebar").classList.remove("open");$("overlay").classList.remove("show");
 
 }
 
@@ -1138,21 +728,13 @@ $("prompt").addEventListener("input",resizeInput);
 
 $("prompt").addEventListener("keydown",e=>{
 
-if(e.key==="Enter"&&!e.shiftKey){
-
-e.preventDefault();
-
-send();
-
-}
+if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}
 
 });
 
 $("menuBtn").onclick=()=>{
 
-$("sidebar").classList.toggle("open");
-
-$("overlay").classList.toggle("show");
+$("sidebar").classList.toggle("open");$("overlay").classList.toggle("show");
 
 };
 
@@ -1160,15 +742,7 @@ $("overlay").onclick=closeMenu;
 
 document.querySelectorAll(".suggestion").forEach(b=>{
 
-b.onclick=()=>{
-
-$("prompt").value=b.dataset.prompt;
-
-resizeInput();
-
-send();
-
-};
+b.onclick=()=>{$("prompt").value=b.dataset.prompt;resizeInput();send()};
 
 });
 
@@ -1176,11 +750,7 @@ $("clearAll").onclick=()=>{
 
 if(!confirm("Delete ALL conversations? This cannot be undone."))return;
 
-chats=[];
-
-activeId=null;
-
-save();renderList();renderChat();
+chats=[];activeId=null;save();renderList();renderChat();
 
 };
 
