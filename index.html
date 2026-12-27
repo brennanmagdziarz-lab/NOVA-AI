@@ -78,31 +78,19 @@ background-clip:text;-webkit-background-clip:text;color:transparent;
 
 }
 
-/* ZYTHER DIAMOND LOGO */
-
 .zyther-star{
 
-width:39px;height:39px;
+width:39px;height:39px;display:block;flex-shrink:0;
 
-display:block;flex-shrink:0;
-
-overflow:visible;
-
-filter:drop-shadow(0 0 5px #fff5);
+overflow:visible;filter:drop-shadow(0 0 5px #fff5);
 
 }
 
 .zyther-star path{
 
-fill:none;
+fill:none;stroke:url(#starGradient);stroke-width:2.8;
 
-stroke:url(#starGradient);
-
-stroke-width:2.8;
-
-stroke-linecap:round;
-
-stroke-linejoin:round;
+stroke-linecap:round;stroke-linejoin:round;
 
 }
 
@@ -230,27 +218,19 @@ margin:auto;width:min(750px,100%);padding:35px 25px 50px;text-align:center;
 
 }
 
-/* MAIN STAR */
-
 .orb{
 
 width:92px;height:92px;margin:0 auto 28px;
 
-display:grid;place-items:center;
-
-position:relative;
+display:grid;place-items:center;position:relative;
 
 }
 
 .orb .zyther-star{
 
-width:78px;height:78px;
-
-filter:drop-shadow(0 0 10px #fff4);
+width:78px;height:78px;filter:drop-shadow(0 0 10px #fff4);
 
 }
-
-/* INTRO ANIMATION */
 
 .intro-star{
 
@@ -266,9 +246,7 @@ animation:starDrop 1.35s cubic-bezier(.16,.85,.3,1.15) 2s forwards;
 
 0%{
 
-opacity:0;
-
-transform:translateY(-180px) rotate(-180deg) scale(.55);
+opacity:0;transform:translateY(-180px) rotate(-180deg) scale(.55);
 
 filter:drop-shadow(0 0 0 transparent);
 
@@ -276,25 +254,17 @@ filter:drop-shadow(0 0 0 transparent);
 
 65%{
 
-opacity:1;
-
-transform:translateY(12px) rotate(340deg) scale(1.08);
+opacity:1;transform:translateY(12px) rotate(340deg) scale(1.08);
 
 filter:drop-shadow(0 0 18px white);
 
 }
 
-82%{
-
-transform:translateY(-5px) rotate(360deg) scale(.97);
-
-}
+82%{transform:translateY(-5px) rotate(360deg) scale(.97)}
 
 100%{
 
-opacity:1;
-
-transform:translateY(0) rotate(360deg) scale(1);
+opacity:1;transform:translateY(0) rotate(360deg) scale(1);
 
 filter:drop-shadow(0 0 11px #fff5);
 
@@ -606,7 +576,9 @@ transform:translateX(-105%);width:285px;
 
 </div>
 
-<h1>Welcome to <span class="gradient-text">ZYTHER AI.</span></h1>
+<!-- RESTORED ORIGINAL HOMEPAGE HEADLINE -->
+
+<h1>What can I help you <span class="gradient-text">explore?</span></h1>
 
 <p>Your ideas, questions and curiosity all start here.<br>Let's make something amazing.</p>
 
@@ -696,8 +668,6 @@ let dark=true;
 
 // INTRO SOUND
 
-// Browsers may block automatic audio until a user interaction.
-
 let audioContext=null;
 
 let audioUnlocked=false;
@@ -760,17 +730,11 @@ osc.stop(now+.42);
 
 }
 
-// Try the sound after two seconds.
-
-// If Safari blocks it, the animation still works.
-
 window.addEventListener("DOMContentLoaded",()=>{
 
 setTimeout(playIntroSound,2000);
 
 });
-
-// A first user interaction unlocks audio for future sounds.
 
 ["pointerdown","keydown","touchstart"].forEach(event=>{
 
